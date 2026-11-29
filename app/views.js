@@ -370,67 +370,69 @@ export function renderBudgetsView() {
       </div>
     </section>
 
-    <section class="budgets-grid" aria-label="Category budgets">
-      ${expenseCats
-        .map((cat) => {
-          const spent = summary.byCategory[cat.id] || 0;
-          const limit = state.budgets[cat.id] || 0;
-          const status = getBudgetStatus(spent, limit);
-          return `
-            <div class="budget-card">
-              <div class="budget-card-head">
-                <span class="budget-cat-name">
-                  <span class="legend-dot" style="background:${cat.color}"></span>
-                  ${escapeHtml(cat.name)}
-                </span>
-                <span class="pill ${status.badgeCls}">${escapeHtml(status.label)}</span>
-              </div>
-              <div class="budget-nums tabular">
-                <span>${formatUSD(spent)} spent</span>
-                <span>of ${formatUSD(limit)} (${formatPercent(status.pct)})</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill ${status.cls}" style="width:${Math.min(100, status.pct).toFixed(1)}%"></div>
-              </div>
-              <form class="budget-edit-row" data-budget-form="${cat.id}">
-                <label class="muted" style="font-size:12px;" for="limit-${cat.id}">Limit $</label>
-                <input id="limit-${cat.id}" name="limit" type="number" min="0" step="10" class="input tabular" value="${limit}">
-                <button type="submit" class="btn-ghost btn-sm">Update</button>
-              </form>
-            </div>
-          `;
-        })
-        .join('')}
-    </section>
-
-    <section class="card" aria-label="Savings goals progress">
-      <div class="card-header">
-        <h2 class="card-title">Household Savings Goals</h2>
-        <a href="#/goals" class="card-link">Add or edit goals →</a>
-      </div>
-      <div class="goals-grid" style="margin-bottom:0;">
-        ${state.goals
-          .map((g) => {
-            const pct = g.target > 0 ? (g.current / g.target) * 100 : 0;
-            const remaining = Math.max(0, g.target - g.current);
+    <section class="budgets-split">
+      <section class="budgets-grid" aria-label="Category budgets">
+        ${expenseCats
+          .map((cat) => {
+            const spent = summary.byCategory[cat.id] || 0;
+            const limit = state.budgets[cat.id] || 0;
+            const status = getBudgetStatus(spent, limit);
             return `
-              <div class="goal-card">
+              <div class="budget-card">
                 <div class="budget-card-head">
-                  <strong>${escapeHtml(g.name)}</strong>
-                  <span class="pill badge-ok">${formatPercent(pct)}</span>
+                  <span class="budget-cat-name">
+                    <span class="legend-dot" style="background:${cat.color}"></span>
+                    ${escapeHtml(cat.name)}
+                  </span>
+                  <span class="pill ${status.badgeCls}">${escapeHtml(status.label)}</span>
                 </div>
                 <div class="budget-nums tabular">
-                  <span>${formatUSDCompact(g.current)} saved</span>
-                  <span>Target ${formatUSDCompact(g.target)} · ${formatUSDCompact(remaining)} to go</span>
+                  <span>${formatUSD(spent)} spent</span>
+                  <span>of ${formatUSD(limit)} (${formatPercent(status.pct)})</span>
                 </div>
                 <div class="progress-track">
-                  <div class="progress-fill" style="width:${Math.min(100, pct).toFixed(1)}%"></div>
+                  <div class="progress-fill ${status.cls}" style="width:${Math.min(100, status.pct).toFixed(1)}%"></div>
                 </div>
+                <form class="budget-edit-row" data-budget-form="${cat.id}">
+                  <label class="muted" style="font-size:12px;" for="limit-${cat.id}">Limit $</label>
+                  <input id="limit-${cat.id}" name="limit" type="number" min="0" step="10" class="input tabular" value="${limit}">
+                  <button type="submit" class="btn-ghost btn-sm">Update</button>
+                </form>
               </div>
             `;
           })
           .join('')}
-      </div>
+      </section>
+
+      <section class="card" aria-label="Savings goals progress">
+        <div class="card-header">
+          <h2 class="card-title">Household Savings Goals</h2>
+          <a href="#/goals" class="card-link">Manage →</a>
+        </div>
+        <div class="goals-stack">
+          ${state.goals
+            .map((g) => {
+              const pct = g.target > 0 ? (g.current / g.target) * 100 : 0;
+              const remaining = Math.max(0, g.target - g.current);
+              return `
+                <div class="goal-card" style="padding:13px 15px;">
+                  <div class="budget-card-head">
+                    <strong style="font-size:14px;">${escapeHtml(g.name)}</strong>
+                    <span class="pill badge-ok">${formatPercent(pct)}</span>
+                  </div>
+                  <div class="budget-nums tabular">
+                    <span>${formatUSDCompact(g.current)} saved</span>
+                    <span>Goal ${formatUSDCompact(g.target)} · ${formatUSDCompact(remaining)} left</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${Math.min(100, pct).toFixed(1)}%"></div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      </section>
     </section>
   `;
 }
