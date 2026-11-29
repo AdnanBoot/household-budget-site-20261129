@@ -34,6 +34,18 @@ const uiState = {
   },
 };
 
+let toastTimer = null;
+function showToast(message) {
+  const el = document.getElementById('toast-banner');
+  if (!el) return;
+  el.textContent = message;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.hidden = true;
+  }, 2400);
+}
+
 function getCurrentRoute() {
   const raw = (window.location.hash || '#/dashboard').replace(/^#\/?/, '').split('?')[0].toLowerCase();
   return VALID_ROUTES.includes(raw) ? raw : 'dashboard';
@@ -180,8 +192,10 @@ function setupEventDelegation() {
         const id = uiState.editingId;
         uiState.editingId = null;
         updateTransaction(id, { date, description, category, type: txType, amount });
+        showToast('Transaction updated');
       } else {
         addTransaction({ date, description, category, type: uiState.formType, amount });
+        showToast('Transaction added');
       }
       return;
     }
@@ -193,6 +207,7 @@ function setupEventDelegation() {
       const limit = Number(fd.get('limit'));
       if (Number.isFinite(limit) && limit >= 0) {
         updateBudgetLimit(budgetCat, limit);
+        showToast('Budget limit updated');
       }
       return;
     }
@@ -204,6 +219,7 @@ function setupEventDelegation() {
       const amount = Number(fd.get('amount'));
       if (Number.isFinite(amount) && amount > 0) {
         contributeToGoal(goalId, amount);
+        showToast('Contribution added to goal');
       }
       return;
     }
@@ -216,6 +232,7 @@ function setupEventDelegation() {
       const targetDate = String(fd.get('targetDate') || '');
       if (name && Number.isFinite(target) && target > 0) {
         addGoal({ name, target, targetDate });
+        showToast('Savings goal created');
       }
     }
   });

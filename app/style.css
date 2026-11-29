@@ -953,6 +953,28 @@ a:hover {
   .donut-svg-wrap {
     flex: none;
   }
+  .tx-table th, .tx-table td {
+    padding: 8px 6px;
+    font-size: 12.5px;
+  }
+  .tx-table th:nth-child(3),
+  .tx-table td:nth-child(3) {
+    display: none;
+  }
+}
+
+.toast-banner {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 50;
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
 }
 
 @media (max-width: 440px) {
