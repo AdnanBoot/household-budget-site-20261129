@@ -1,15 +1,60 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weeknight Kitchen</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NestLedger — Household Budget &amp; Cashflow Planner</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header><a href="#/">Weeknight Kitchen</a></header>
-<main id="app"></main>
-<footer>Six recipes for busy evenings.</footer>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#/dashboard" class="brand" aria-label="NestLedger Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+              <rect width="32" height="32" rx="8" fill="#1D6A4E"/>
+              <path d="M7 15.5L16 8L25 15.5V24.5C25 25.05 24.55 25.5 24 25.5H8C7.45 25.5 7 25.05 7 24.5V15.5Z" stroke="#F7F5F0" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12.5 25.5V18.5H19.5V25.5" stroke="#A7D7C5" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">NestLedger</span>
+            <span class="brand-tag">Household Budget</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#/dashboard" class="nav-link" data-route="dashboard">Dashboard</a>
+          <a href="#/transactions" class="nav-link" data-route="transactions">Transactions</a>
+          <a href="#/budgets" class="nav-link" data-route="budgets">Budgets</a>
+          <a href="#/goals" class="nav-link" data-route="goals">Goals</a>
+          <a href="#/insights" class="nav-link" data-route="insights">Insights</a>
+        </nav>
+
+        <div class="topbar-meta">
+          <span class="month-pill" id="active-month-pill">November 2026</span>
+          <button type="button" class="btn-ghost btn-sm" id="reset-demo-btn" title="Restore sample household data">Reset Demo</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-main" class="main-content" aria-live="polite"></main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>NestLedger · Private local-first household budgeting (saved in browser storage)</span>
+        <span class="footer-links">
+          <a href="#/dashboard">Dashboard</a> ·
+          <a href="#/transactions">Transactions</a> ·
+          <a href="#/budgets">Budgets</a> ·
+          <a href="#/goals">Goals</a> ·
+          <a href="#/insights">Insights</a>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
